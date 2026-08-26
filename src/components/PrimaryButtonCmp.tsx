@@ -15,7 +15,12 @@ const PrimaryButtonCmp = ({
   disabled = false,
 }: PrimaryButtonCmpProps) => {
   return (
-    <TouchableOpacity style={styles.container} disabled={disabled} onPress={onPress}>
+    <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityState={{disabled}}
+      style={[styles.container, disabled && styles.disabled]}
+      disabled={disabled}
+      onPress={onPress}>
       {loading ? (
         <ActivityIndicator size="small" color="#171717" />
       ) : (
@@ -35,6 +40,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 16,
     width: '100%',
+  },
+  disabled: {
+    opacity: 0.4,
   },
   text: {
     fontSize: 16,

@@ -41,6 +41,14 @@ const PlanListView = () => {
     dispatch(setSelectedPlan(planId));
   };
 
+  const handleContinue = () => {
+    if (selectedPlanId === null) {
+      return;
+    }
+
+    navigation.navigate('PlanView', {planId: selectedPlanId});
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.content}>
@@ -104,9 +112,8 @@ const PlanListView = () => {
       <View style={styles.buttonPrimaryContainer}>
         <PrimaryButtonCmp
           text="Continue"
-          onPress={() => {
-            navigation.navigate('PlanView');
-          }}
+          disabled={selectedPlanId === null}
+          onPress={handleContinue}
         />
       </View>
     </View>
